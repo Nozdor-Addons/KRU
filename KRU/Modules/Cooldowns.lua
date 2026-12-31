@@ -43,6 +43,9 @@ local defaults = {
 		[64205] = true,
 		[64843] = true,
 		[64901] = true,
+		[116849] = true,
+		[196718] = true,
+		[378500] = true,
 		[heroism] = true
 	}
 }
@@ -88,6 +91,52 @@ local cooldowns = {
 		[61999] = 600, -- Raise Ally
 		[70654] = 60, -- Blood Armor (Tank 4 Set)
 		[48743] = 120 -- Death Pact
+	},
+	DEMONHUNTER = {
+		[179057] = 45, -- Chaos Nova
+		[183752] = 15, -- Disrupt
+		[196555] = 180, -- Netherwalk
+		[196718] = 120, -- Darkness
+		[198589] = 60, -- Blur
+		[207684] = 120, -- Sigil of Misery
+		[217832] = 60, -- Imprison
+		[258925] = 120, -- Fel Barrage
+		[370965] = 120, -- The Hunt
+		[371099] = 120, -- Metamorphosis
+		[371700] = 45, -- Void Nova
+		[371705] = 120, -- The Hunt (Devourer)
+		[371749] = 60, -- Reverse Magic
+		[373008] = 60, -- Infernal Armor
+		[373010] = 200, -- Metamorphosis (Vengeance)
+		[373011] = 8, -- Torment
+		[373020] = 60, -- Sigil of Silence
+		[373024] = 60, -- Sigil of Chains
+		[373033] = 75, -- Fiery Brand
+		[373047] = 30 -- Soul Barrier
+	},
+	MONK = {
+		[115078] = 60, -- Paralysis
+		[115176] = 180, -- Zen Meditation
+		[115203] = 240, -- Fortifying Brew
+		[115295] = 30, -- Guard
+		[115546] = 8, -- Provoke
+		[116705] = 15, -- Spear Hand Strike
+		[116841] = 50, -- Tiger's Lust
+		[116844] = 45, -- Ring of Peace
+		[116849] = 120, -- Life Cocoon
+		[119381] = 60, -- Leg Sweep
+		[122278] = 120, -- Dampen Harm
+		[122470] = 90, -- Touch of Karma
+		[122783] = 90, -- Diffuse Magic
+		[123904] = 120, -- Invoke Xuen
+		[132578] = 180, -- Invoke Niuzao
+		[137639] = 90, -- Storm, Earth, and Fire
+		[152173] = 120, -- Serenity
+		[233759] = 45, -- Grapple Weapon
+		[322109] = 180, -- Touch of Death
+		[322118] = 180, -- Invoke Yu'lon
+		[325197] = 180, -- Invoke Chi-Ji
+		[378500] = 90 -- Revival
 	},
 	DRUID = {
 		[16857] = 6, -- Faerie Fire (Feral)
@@ -263,7 +312,7 @@ do
 		hexColors[k] = "|cff" .. strformat("%02x%02x%02x", v.r * 255, v.g * 255, v.b * 255)
 	end
 	for class in pairs(cooldowns) do
-		classes[class] = hexColors[class] .. LOCALIZED_CLASS_NAMES_MALE[class] .. "|r"
+		classes[class] = (hexColors[class] or "|cffffffff") .. (LOCALIZED_CLASS_NAMES_MALE[class] or class) .. "|r"
 	end
 	wipe(hexColors)
 	hexColors = nil
@@ -701,6 +750,8 @@ do
 		Paladin1 = "PALADIN",
 		Warlock1 = "WARLOCK",
 		Shaman1 = "SHAMAN",
+		DemonHunter1 = "DEMONHUNTER",
+		Monk1 = "MONK",
 		Rogue2 = "ROGUE",
 		Warrior2 = "WARRIOR",
 		Paladin2 = "PALADIN",

@@ -72,11 +72,19 @@ local testHealers = {
 		maxmana = 45000,
 		icon = "Interface\\Icons\\spell_holy_holybolt",
 		dead = true
+	},
+	raid6 = {
+		name = "MistweaverMonk",
+		class = "MONK",
+		curmana = 21000,
+		maxmana = 36000,
+		icon = "Interface\\Icons\\Spell_Monk_MistWeaver_Spec"
 	}
 }
 
 local colorsTable = {
 	DRUID = {1, 0.49, 0.04},
+	MONK = {0, 1, 0.59},
 	PALADIN = {0.96, 0.55, 0.73},
 	PRIEST = {1, 1, 1},
 	SHAMAN = {0, 0.44, 0.87}
@@ -267,6 +275,8 @@ local function GetHealerIcon(unit, class)
 		return "Interface\\Icons\\spell_holy_holybolt"
 	elseif class == "DRUID" then
 		return "Interface\\Icons\\spell_nature_healingtouch"
+	elseif class == "MONK" then
+		return "Interface\\Icons\\Spell_Monk_MistWeaver_Spec"
 	elseif class == "PRIEST" then
 		local tree = LGT.roster[UnitGUID(unit)].talents[LGT:GetActiveTalentGroup(unit)]
 		if strlen(tree[1]) > strlen(tree[2]) then
